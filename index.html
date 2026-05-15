@@ -48,6 +48,132 @@
       padding: 24px 0 34px;
     }
 
+    .hidden {
+      display: none !important;
+    }
+
+    .login-screen {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: minmax(300px, 1fr) minmax(320px, 450px);
+      gap: 28px;
+      align-items: center;
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 34px 0;
+    }
+
+    .login-visual {
+      min-height: 540px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid rgba(24, 48, 61, .13);
+      background:
+        linear-gradient(135deg, rgba(23, 119, 166, .16), transparent 42%),
+        linear-gradient(45deg, rgba(35, 134, 98, .18), transparent 55%),
+        #fffdf7;
+      box-shadow: var(--shadow);
+    }
+
+    .login-visual svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .login-copy {
+      position: absolute;
+      left: 28px;
+      right: 28px;
+      bottom: 28px;
+      padding: 18px;
+      border-radius: 8px;
+      background: rgba(255, 253, 247, .84);
+      border: 1px solid rgba(24, 48, 61, .12);
+      backdrop-filter: blur(10px);
+    }
+
+    .login-copy h1 {
+      font-size: clamp(2rem, 4vw, 4rem);
+    }
+
+    .login-copy p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .login-card {
+      padding: 24px;
+    }
+
+    .login-card h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: 0;
+    }
+
+    .login-card .hint {
+      margin-bottom: 18px;
+    }
+
+    .field {
+      margin-top: 14px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .field input {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid rgba(24, 48, 61, .18);
+      border-radius: 8px;
+      padding: 0 13px;
+      color: var(--ink);
+      background: rgba(255, 255, 255, .82);
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 4px rgba(23, 119, 166, .12);
+    }
+
+    .login-submit {
+      width: 100%;
+      min-height: 50px;
+      margin-top: 18px;
+      border: 0;
+      border-radius: 8px;
+      color: white;
+      background: linear-gradient(135deg, var(--green), var(--blue));
+      font-weight: 850;
+      cursor: pointer;
+      box-shadow: 0 14px 28px rgba(35, 134, 98, .2);
+    }
+
+    .login-error {
+      min-height: 24px;
+      margin: 12px 0 0;
+      color: var(--red);
+      font-weight: 750;
+    }
+
+    .login-note {
+      margin: 16px 0 0;
+      padding: 12px;
+      border-radius: 8px;
+      color: var(--muted);
+      background: rgba(24, 48, 61, .06);
+      line-height: 1.55;
+      font-size: .9rem;
+    }
+
     .topbar {
       display: flex;
       align-items: center;
@@ -536,8 +662,13 @@
     @media (max-width: 980px) {
       .hero,
       .lower,
+      .login-screen,
       .visual-grid {
         grid-template-columns: 1fr;
+      }
+
+      .login-visual {
+        min-height: 380px;
       }
 
       .stage {
@@ -578,7 +709,48 @@
   </style>
 </head>
 <body>
-  <main class="app">
+  <section class="login-screen" id="loginScreen">
+    <div class="login-visual" aria-hidden="true">
+      <svg viewBox="0 0 900 620" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="900" height="620" fill="transparent"/>
+        <path d="M80 455 C180 330 278 514 384 374 C492 232 590 382 790 188" stroke="#1777a6" stroke-width="6" stroke-linecap="round"/>
+        <path d="M80 494 C194 390 274 548 386 435 C514 306 630 466 812 294" stroke="#238662" stroke-width="6" stroke-linecap="round" stroke-dasharray="15 18"/>
+        <circle cx="174" cy="198" r="42" fill="#c94b4b"/>
+        <circle cx="294" cy="150" r="28" fill="#1777a6"/>
+        <circle cx="392" cy="240" r="36" fill="#d9861f"/>
+        <circle cx="556" cy="170" r="44" fill="#238662"/>
+        <circle cx="706" cy="235" r="30" fill="#7657a8"/>
+        <path d="M218 189 L270 159" stroke="#18303d" stroke-width="4" stroke-linecap="round"/>
+        <path d="M428 230 L514 185" stroke="#18303d" stroke-width="4" stroke-linecap="round"/>
+        <path d="M600 182 L674 222" stroke="#18303d" stroke-width="4" stroke-linecap="round"/>
+        <rect x="96" y="82" width="176" height="86" rx="8" fill="#fffdf7" stroke="#d8cfbd"/>
+        <path d="M126 130 h116" stroke="#238662" stroke-width="9" stroke-linecap="round"/>
+        <path d="M126 106 h72" stroke="#1777a6" stroke-width="9" stroke-linecap="round"/>
+      </svg>
+      <div class="login-copy">
+        <h1>反應速率</h1>
+        <p>登入後進入互動實驗室，調整濃度、溫度、接觸面積與催化劑，觀察有效碰撞如何改變反應速率。</p>
+      </div>
+    </div>
+
+    <form class="panel login-card" id="loginForm">
+      <h2>課堂登入</h2>
+      <p class="hint">請輸入你的姓名與課堂通行碼，登入後才可使用互動網頁。</p>
+      <div class="field">
+        <label for="studentName">姓名</label>
+        <input id="studentName" name="studentName" autocomplete="name" placeholder="例如：王小明" required>
+      </div>
+      <div class="field">
+        <label for="accessCode">通行碼</label>
+        <input id="accessCode" name="accessCode" type="password" autocomplete="current-password" placeholder="請輸入老師提供的通行碼" required>
+      </div>
+      <button class="login-submit" type="submit">進入互動實驗室</button>
+      <p class="login-error" id="loginError" aria-live="polite"></p>
+      <p class="login-note">請向老師取得通行碼。這是靜態網頁的課堂門檻，適合教學使用。</p>
+    </form>
+  </section>
+
+  <main class="app hidden" id="appShell">
     <header class="topbar">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
@@ -611,6 +783,14 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 3v6h6"/>
           </svg>
+        </button>
+        <button class="text-button" id="logoutBtn" title="登出並回到登入頁">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <path d="M16 17l5-5-5-5"/>
+            <path d="M21 12H9"/>
+          </svg>
+          登出
         </button>
       </div>
     </header>
@@ -763,6 +943,14 @@
   </main>
 
   <script>
+    const ACCESS_CODE = "rate2026";
+    const loginScreen = document.getElementById("loginScreen");
+    const appShell = document.getElementById("appShell");
+    const loginForm = document.getElementById("loginForm");
+    const loginError = document.getElementById("loginError");
+    const studentNameInput = document.getElementById("studentName");
+    const accessCodeInput = document.getElementById("accessCode");
+
     const controls = {
       concentration: document.getElementById("concentration"),
       temperature: document.getElementById("temperature"),
@@ -794,6 +982,7 @@
     let flashes = [];
     let product = 0;
     let lastTime = performance.now();
+    let appStarted = false;
 
     function getState() {
       const concentration = Number(controls.concentration.value);
@@ -1134,6 +1323,33 @@
       updateLabels();
     });
 
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      sessionStorage.removeItem("reactionRateLogin");
+      appShell.classList.add("hidden");
+      loginScreen.classList.remove("hidden");
+      accessCodeInput.value = "";
+      loginError.textContent = "";
+      studentNameInput.focus();
+    });
+
+    loginForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const studentName = studentNameInput.value.trim();
+      const accessCode = accessCodeInput.value.trim();
+      if (!studentName) {
+        loginError.textContent = "請先輸入姓名。";
+        studentNameInput.focus();
+        return;
+      }
+      if (accessCode !== ACCESS_CODE) {
+        loginError.textContent = "通行碼不正確，請再確認一次。";
+        accessCodeInput.select();
+        return;
+      }
+      sessionStorage.setItem("reactionRateLogin", JSON.stringify({ studentName, loggedInAt: Date.now() }));
+      showApp();
+    });
+
     const feedback = document.getElementById("feedback");
     document.querySelectorAll(".choice").forEach(choice => {
       choice.addEventListener("click", () => {
@@ -1152,9 +1368,33 @@
       drawEnergyChart();
     });
 
-    rebuildParticles();
-    updateLabels();
-    requestAnimationFrame(tick);
+    function showApp() {
+      loginScreen.classList.add("hidden");
+      appShell.classList.remove("hidden");
+      if (!appStarted) {
+        appStarted = true;
+        lastTime = performance.now();
+        rebuildParticles();
+        updateLabels();
+        requestAnimationFrame(tick);
+      } else {
+        rebuildParticles();
+        updateLabels();
+      }
+    }
+
+    function restoreLogin() {
+      const saved = sessionStorage.getItem("reactionRateLogin");
+      if (saved) {
+        showApp();
+      } else {
+        loginScreen.classList.remove("hidden");
+        appShell.classList.add("hidden");
+        studentNameInput.focus();
+      }
+    }
+
+    restoreLogin();
   </script>
 </body>
 </html>
